@@ -1,0 +1,22 @@
+{
+  "name": "finai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm dev:web\" \"pnpm dev:api\"",
+    "dev:web": "pnpm --filter @finai/web dev",
+    "dev:api": "cd apps/api && ./venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "pnpm --filter @finai/web build",
+    "typecheck": "pnpm --filter @finai/web typecheck && pnpm --filter @finai/contracts typecheck",
+    "test": "pnpm --filter @finai/web test && cd apps/api && pytest",
+    "lint": "pnpm --filter @finai/web lint && cd apps/api && ruff check . && black --check ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+

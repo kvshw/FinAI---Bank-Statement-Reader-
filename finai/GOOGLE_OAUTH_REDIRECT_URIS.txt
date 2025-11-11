@@ -1,0 +1,37 @@
+================================================================================
+GOOGLE OAUTH - AUTHORIZED REDIRECT URIs
+================================================================================
+
+Copy these EXACT URLs and add them in Google Cloud Console:
+
+1. SUPABASE CALLBACK (REQUIRED - This is the one causing the error!)
+   https://cwmoyvrvcehpwmsxzysa.supabase.co/auth/v1/callback
+
+2. LOCAL DEVELOPMENT
+   http://localhost:3000/auth/callback
+
+3. PRODUCTION (Replace 'yourdomain.com' with your actual domain)
+   https://yourdomain.com/auth/callback
+
+================================================================================
+HOW TO ADD:
+================================================================================
+
+1. Go to: https://console.cloud.google.com/apis/credentials
+2. Click on your OAuth 2.0 Client ID
+3. Scroll to "Authorized redirect URIs"
+4. Click "+ ADD URI" for each URL above
+5. Click "SAVE"
+6. Wait 2-5 minutes
+
+================================================================================
+IMPORTANT NOTES:
+================================================================================
+
+- Make sure you're using the CORRECT Google Cloud project (not CareerTrail)
+- The URLs must match EXACTLY (no trailing slashes, correct http/https)
+- The Supabase callback URL is the most important one!
+- Changes take 2-5 minutes to propagate
+
+================================================================================
+

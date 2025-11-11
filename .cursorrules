@@ -1,0 +1,44 @@
+# Bank Statement Reader - Cursor Rules
+
+## MCP Server Configuration
+
+This project includes an MCP server for the S-Pankki parser. To use it in Cursor:
+
+1. Add to your Cursor MCP settings:
+```json
+{
+  "mcpServers": {
+    "s-pankki-parser": {
+      "command": "node",
+      "args": ["tools/mcp-s-pankki/index.js"],
+      "env": {
+        "PARSER_API_URL": "http://localhost:8000"
+      }
+    }
+  }
+}
+```
+
+2. Available tools:
+   - `parseStatement`: Parse an S-Pankki PDF and extract transactions
+   - `renderPage`: Render a PDF page to PNG
+   - `toCSV`: Export transactions to CSV (requires Supabase connection)
+
+## Project Structure
+
+- `apps/web`: Next.js 14 frontend with Supabase Auth
+- `apps/api`: FastAPI parser service
+- `packages/shared`: Shared TypeScript types and Zod schemas
+- `tools/mcp-s-pankki`: MCP server for Cursor integration
+
+## Development Workflow
+
+1. Start API: `cd apps/api && uvicorn app.main:app --reload`
+2. Start Web: `cd apps/web && pnpm dev`
+3. MCP server runs automatically when configured in Cursor
+
+## Testing
+
+- Shared package: `cd packages/shared && pnpm test`
+- API: `cd apps/api && pytest`
+

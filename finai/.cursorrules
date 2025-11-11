@@ -1,0 +1,62 @@
+# FinAI - Cursor Rules
+
+## Project Overview
+FinAI is a privacy-first, Finnish-focused personal finance app with bank statement parsing, transaction categorization, analytics, and AI insights.
+
+## Tech Stack
+- Frontend: Next.js 14 (App Router), TypeScript, Tailwind, Recharts
+- Backend: FastAPI (Python), Pydantic
+- Database: Supabase (PostgreSQL + Auth + Storage)
+- Payments: Stripe
+- AI: OpenAI (transaction categorization + insights)
+
+## Project Structure
+```
+finai/
+├── apps/
+│   ├── web/          # Next.js frontend
+│   └── api/          # FastAPI backend
+├── packages/
+│   └── contracts/    # Shared types + OpenAPI
+└── infra/           # Docker, SQL schema
+```
+
+## Key Patterns
+
+### Backend
+- Use FastAPI with Pydantic for validation
+- All endpoints require authentication via `get_current_user` dependency
+- Parse statements using `app.parser.parse_statement` (PDF) or `app.csv_parser.parse_csv_statement` (CSV)
+- Categorize transactions with `app.categorization.categorize_transaction` (rules) or `categorize_with_ai` (AI)
+- Store files in Supabase Storage bucket `statements`
+
+### Frontend
+- Use React Query for data fetching (`@tanstack/react-query`)
+- Use Supabase client from `@/lib/supabase/client`
+- API calls via `@/lib/api` functions
+- Charts use Recharts components
+- Authentication via Supabase Auth
+
+### Database
+- Row Level Security (RLS) enabled on all tables
+- User-scoped data access via `user_id`
+- See `infra/supabase/schema.sql` for schema
+
+## Bank Statement Parsing
+- S-Pankki parser is in `app.parser` (copied from existing project)
+- CSV parser handles generic CSV formats with auto-detection
+- Extracted transactions are normalized and categorized
+
+## Categorization
+- Rule-based first (keywords in `app.categorization.CATEGORY_RULES`)
+- AI-assisted via OpenAI if API key available
+- Categories: Groceries, Housing, Utilities, Transport, Subscriptions, Shopping, Healthcare, Entertainment, Salary, Transfers, Taxes, Loans, Fees, Uncategorized
+
+## Development
+- Backend: `cd apps/api && uvicorn app.main:app --reload`
+- Frontend: `pnpm dev:web`
+- Both: `pnpm dev` (root)
+
+## Environment Variables
+See `.env.example` for required variables. Backend needs Supabase credentials, OpenAI key, Stripe keys.
+
